@@ -52,8 +52,8 @@ ul{list-style:none;margin:0;padding:0}
 .login{max-width:420px;margin:12vh auto;padding:24px}.login h1{font-size:40px;margin-bottom:8px}.login form{margin-top:16px}
 .note{font-size:13px;color:var(--mu);margin-top:16px}
 </style></head><body>
-<div id="gate" class="pn login" hidden><h1>JJ 가계부</h1><p class="lab">등록된 이메일로 로그인 링크를 보내드려요.</p>
-<form id="lf"><label class="f">이메일<input type="email" id="em" required autocomplete="email"></label><button class="pri">로그인 링크 받기</button><div class="msg" id="lm" role="status"></div></form></div>
+<div id="gate" class="pn login" hidden><h1>JJ 가계부</h1><p class="lab">등록된 이메일과 비밀번호로 로그인하세요. 처음이면 같은 칸에 비밀번호를 정하고 ‘처음 가입’을 누르세요.</p>
+<form id="lf"><label class="f">이메일<input type="email" id="em" required autocomplete="email"></label><label class="f">비밀번호 (6자 이상)<input type="password" id="pw" required minlength="6" autocomplete="current-password"></label><div class="acts"><button class="pri">로그인</button><button type="button" id="su">처음 가입</button></div><div class="msg" id="lm" role="status"></div></form></div>
 <div class="wrap" id="app" hidden>
 <header><h1>JJ 가계부</h1>
 <div class="mon"><button id="out" type="button">로그아웃</button><button id="prev" aria-label="이전 달">‹</button><b id="ml"></b><button id="next" aria-label="다음 달">›</button></div></header>
@@ -154,9 +154,14 @@ if(error){$('fm').textContent='저장하지 못했어요. 다시 시도해주세
 $('fm').textContent=editing?'고쳤어요.':'저장했어요.';
 const m=date.slice(0,7);resetForm();document.querySelector(`input[name=ty][value=${body.type}]`).checked=true;fillCats();$('dt').value=date;
 if(m!==ym){ym=m;render()}load()});
-$('lf').addEventListener('submit',async e=>{e.preventDefault();const email=$('em').value.trim().toLowerCase();$('lm').textContent='보내는 중…';
-const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-$('lm').textContent=error?(error.status===429?'잠시 후 다시 시도해주세요. (메일 발송 제한)':'보내지 못했어요: '+error.message):'메일함에서 로그인 링크를 눌러주세요.'});
+const cred=()=>({email:$('em').value.trim().toLowerCase(),password:$('pw').value});
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lm').textContent='확인 중…';
+const{error}=await sb.auth.signInWithPassword(cred());
+if(error)$('lm').textContent=error.message.includes('Invalid')?'이메일 또는 비밀번호가 맞지 않아요. 처음이면 ‘처음 가입’을 눌러주세요.':'로그인하지 못했어요: '+error.message});
+$('su').onclick=async()=>{if(!$('lf').reportValidity())return;$('lm').textContent='가입 중…';
+const{data,error}=await sb.auth.signUp(cred());
+if(error){$('lm').textContent=error.message.includes('registered')?'이미 가입된 이메일이에요. 로그인을 눌러주세요.':'가입하지 못했어요: '+error.message;return}
+if(!data.session)$('lm').textContent='가입 확인 메일이 필요한 설정이에요. 관리자에게 알려주세요.'};
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function start(session){
 if(!session){$('gate').hidden=false;$('app').hidden=true;return}
