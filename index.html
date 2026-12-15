@@ -1,89 +1,99 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JJ 가계부</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f4ede2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--pn:light-dark(#fff,#1f2327);--ink:light-dark(#0b0c0d,#eef1f3);--mu:light-dark(#5a636b,#9aa4ad);--ln:light-dark(#c3cad0,#2e343a);--red:#e8251a;--in:light-dark(#0b6b3a,#5fd38f)}
+:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#1d1916);--pn:light-dark(#fbf7f0,#262019);--ink:light-dark(#3b2f29,#efe5d8);--mu:light-dark(#8a7a6e,#a8998b);--ln:light-dark(#e3d7c6,#3a3029);--rose:light-dark(#b0566a,#e08a9b);--sage:light-dark(#5d7a5a,#9cbf98);--c1:light-dark(#b0566a,#e08a9b);--c2:light-dark(#4f6d8a,#8fb1d4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:24px}h2{font-size:18px;margin-bottom:12px}
-.wrap{max-width:1240px;margin:0 auto;padding:16px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:12px}
-.mon{display:flex;align-items:center;gap:6px}.mon b{font:600 18px "Inter Tight",sans-serif;min-width:7.5em;text-align:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.serif{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:22px;letter-spacing:.01em}h2{font-size:20px;margin-bottom:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:8px}
+.mon{display:flex;align-items:center;gap:6px}
 button,input,select{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 14px;border:1px solid var(--ln);background:var(--pn);border-radius:8px;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
-@media(max-width:760px){.top,.grid{grid-template-columns:minmax(0,1fr)!important}}
-.pn{background:var(--pn);border-radius:12px;padding:18px}
-.big{font-size:clamp(40px,8vw,64px);letter-spacing:-.02em;margin:6px 0 4px;overflow-wrap:anywhere}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ln);background:transparent;border-radius:22px;cursor:pointer}
+button:hover{background:var(--pn)}
+button:focus-visible,input:focus-visible,select:focus-visible,.it:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pri:hover{background:var(--ink);opacity:.9}
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--ln);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero .kick{font-family:"Gowun Batang",serif;font-size:18px;color:var(--mu)}
+#ml{font-family:"Gowun Batang",serif;font-size:clamp(40px,7vw,56px);font-weight:700;line-height:1.05;display:block;margin:4px 0 14px}
+.big{font-size:clamp(34px,6vw,48px);overflow-wrap:anywhere}
+.sent{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.6}
 .lab{color:var(--mu);font-size:14px}
-.strips{display:grid;gap:12px}.strip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.strip .v{font:700 26px "Inter Tight",sans-serif}
-.neg{color:var(--red)}.pos{color:var(--in)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-top:12px}
-form{display:grid;gap:10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.strips{display:grid;gap:10px}.strip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px dotted var(--ln);padding-bottom:8px}
+.strip .v{font:700 22px "Gowun Batang",serif}
+.neg{color:var(--rose)}.pos{color:var(--sage)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;margin-top:28px}
+@media(max-width:760px){.hero,.grid,.two{grid-template-columns:minmax(0,1fr)!important}.hero{padding-top:20px}}
+.pn{background:var(--pn);border-radius:18px;padding:22px;box-shadow:0 1px 0 var(--ln)}
+.sticky{align-self:start}@media(min-width:761px){.sticky{position:sticky;top:16px}}
+form{display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:22px;overflow:hidden}
 .seg label{display:grid;place-items:center;min-height:44px;cursor:pointer}.seg input{position:absolute;opacity:0}
-.seg input:checked+span{font-weight:600}.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
-.seg label:has(input:focus-visible){outline:3px solid var(--red)}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--rose)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
-label.f{display:grid;gap:4px;font-size:14px;color:var(--mu)}label.f>*{color:var(--ink)}
-.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .pri{flex:1}
+input,select{width:100%;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:transparent}
+#amt{font:700 24px "Gowun Batang",serif}
+label.f{display:grid;gap:2px;font-size:13px;color:var(--mu)}label.f>*{color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.acts .pri{flex:1}
 .msg{font-size:14px;min-height:1.4em;color:var(--mu)}
 ul{list-style:none;margin:0;padding:0}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 4px;border-top:1px solid var(--ln);cursor:pointer;align-items:center}
-.it:hover{background:var(--bg)}.it:focus-visible{outline:3px solid var(--red)}
-.it .d{color:var(--mu);font-size:14px;width:3.2em}.it .c{font-weight:600}.it .m{color:var(--mu);font-size:14px}
-.it .a{font:700 17px "Inter Tight",sans-serif;text-align:end;white-space:nowrap}
+.day{font-family:"Gowun Batang",serif;font-size:17px;padding:18px 0 6px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ln)}
+.day span{font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--mu)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:12px 6px;border-bottom:1px dotted var(--ln);cursor:pointer;align-items:center;border-radius:8px}
+.it:hover{background:var(--pn)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px "Gowun Batang",serif;color:var(--bg);background:var(--c2)}.av.me{background:var(--c1)}
+.it .c{font-weight:500}.it .m{color:var(--mu);font-size:14px}
+.it .a{font:700 18px "Gowun Batang",serif;text-align:end;white-space:nowrap}
 .who{font-size:13px;color:var(--mu)}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--bg);margin-inline-start:6px;color:var(--ink)}
-.bars{display:grid;gap:10px}.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.bar .tr{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;margin-top:4px}.bar .tr i{display:block;height:100%;background:var(--ink)}
-.bar.hot .tr i{background:var(--red)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.filt select{width:auto;flex:1}
-.empty{color:var(--mu);padding:16px 4px}
-.login{max-width:420px;margin:12vh auto;padding:24px}.login h1{font-size:40px;margin-bottom:8px}.login form{margin-top:16px}
-.note{font-size:13px;color:var(--mu);margin-top:16px}
+.bars{display:grid;gap:12px}.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar .tr{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:6px}.bar .tr i{display:block;height:100%;background:var(--mu);border-radius:3px}
+.bar.hot .tr i{background:var(--rose)}.bar.p2 .tr i{background:var(--c2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}
+.filt{display:flex;gap:12px;flex-wrap:wrap}.filt select{width:auto;flex:1}
+.lh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.empty{color:var(--mu);padding:20px 4px;font-family:"Gowun Batang",serif}
+.note{font-size:13px;color:var(--mu);margin-top:36px;text-align:center}
+.login{max-width:420px;margin:12vh auto;padding:28px}.login h1{font-size:40px;margin-bottom:8px}.login form{margin-top:16px}
+@media(prefers-reduced-motion:no-preference){.it,button{transition:background .15s}}
 </style></head><body>
-<div id="gate" class="pn login" hidden><h1>JJ 가계부</h1><p class="lab">등록된 이메일과 비밀번호로 로그인하세요. 처음이면 같은 칸에 비밀번호를 정하고 ‘처음 가입’을 누르세요.</p>
+<div id="gate" class="pn login" hidden><h1>JJ 가계부</h1><p class="lab">등록된 이메일과 비밀번호로 로그인하세요. 처음이면 비밀번호를 정하고 ‘처음 가입’을 누르세요.</p>
 <form id="lf"><label class="f">이메일<input type="email" id="em" required autocomplete="email"></label><label class="f">비밀번호 (6자 이상)<input type="password" id="pw" required minlength="6" autocomplete="current-password"></label><div class="acts"><button class="pri">로그인</button><button type="button" id="su">처음 가입</button></div><div class="msg" id="lm" role="status"></div></form></div>
 <div class="wrap" id="app" hidden>
-<header><h1>JJ 가계부</h1>
-<div class="mon"><button id="out" type="button">로그아웃</button><button id="prev" aria-label="이전 달">‹</button><b id="ml"></b><button id="next" aria-label="다음 달">›</button></div></header>
-<div id="status" class="msg" role="status">불러오는 중…</div>
-<section class="top">
-<div class="pn"><div class="lab">이번 달 남은 돈 (수입 − 지출)</div><div class="big" id="bal">0원</div><div class="lab" id="cnt"></div></div>
-<div class="pn strips">
-<div class="strip"><span class="lab">수입</span><span class="v pos" id="tin">0원</span></div>
-<div class="strip"><span class="lab">지출</span><span class="v" id="tout">0원</span></div>
-<div class="strip"><span class="lab">지난달 대비 지출</span><span class="v" id="diff">–</span></div>
+<header><h1>JJ 가계부</h1><div class="mon"><button id="prev" aria-label="이전 달">‹ 지난달</button><button id="next" aria-label="다음 달">다음달 ›</button><button id="out" type="button">로그아웃</button></div></header>
+<section class="hero">
+<div><div class="kick">우리의 기록</div><b id="ml"></b><p class="sent" id="sent"></p><div class="msg" id="status" role="status">불러오는 중…</div></div>
+<div class="strips">
+<div class="strip"><span class="lab">남은 돈</span><span class="v" id="bal">0원</span></div>
+<div class="strip"><span class="lab">들어온 돈</span><span class="v pos" id="tin">0원</span></div>
+<div class="strip"><span class="lab">나간 돈</span><span class="v" id="tout">0원</span></div>
+<div class="strip"><span class="lab">지난달보다 지출</span><span class="v" id="diff">–</span></div>
+<div class="lab" id="cnt"></div>
 </div></section>
 <section class="grid">
-<div class="pn"><h2 id="fh">기록하기</h2>
+<div class="pn sticky"><h2 id="fh">오늘의 기록</h2>
 <form id="f" autocomplete="off">
-<div class="seg" role="radiogroup" aria-label="구분"><label><input type="radio" name="ty" value="out" checked><span>지출</span></label><label><input type="radio" name="ty" value="in"><span>수입</span></label></div>
-<div class="row"><label class="f">날짜<input type="date" id="dt" required></label><label class="f">금액(원)<input id="amt" inputmode="numeric" required placeholder="0"></label></div>
-<label class="f">카테고리<select id="cat"></select></label>
-<label class="f">메모<input id="memo" maxlength="80" placeholder="예: 마트 장보기"></label>
-<div class="acts"><button class="pri" id="save">저장</button><button type="button" id="cancel" hidden>취소</button><button type="button" id="del" hidden>삭제</button></div>
+<div class="seg" role="radiogroup" aria-label="구분"><label><input type="radio" name="ty" value="out" checked><span>나간 돈</span></label><label><input type="radio" name="ty" value="in"><span>들어온 돈</span></label></div>
+<label class="f">금액(원)<input id="amt" inputmode="numeric" required placeholder="0"></label>
+<div class="row"><label class="f">날짜<input type="date" id="dt" required></label><label class="f">카테고리<select id="cat"></select></label></div>
+<label class="f">한 줄 메모<input id="memo" maxlength="80" placeholder="예: 주말 장보기, 둘이 저녁"></label>
+<div class="acts"><button class="pri" id="save">남기기</button><button type="button" id="cancel" hidden>취소</button><button type="button" id="del" hidden>삭제</button></div>
 <div class="msg" id="fm"></div>
 </form></div>
-<div class="pn"><h2>이번 달 내역</h2>
-<div class="filt"><select id="fw" aria-label="입력한 사람"><option value="">모든 사람</option></select><select id="fc" aria-label="카테고리"><option value="">모든 카테고리</option></select></div>
+<div><div class="lh"><h2>이번 달 페이지</h2><div class="filt"><select id="fw" aria-label="입력한 사람"><option value="">둘 다</option></select><select id="fc" aria-label="카테고리"><option value="">모든 카테고리</option></select></div></div>
 <ul id="list"></ul></div>
 </section>
 <section class="two">
-<div class="pn"><h2>사람별</h2><div class="bars" id="byp"></div></div>
-<div class="pn"><h2>카테고리별 지출</h2><div class="bars" id="byc"></div></div>
+<div><h2>누가 얼마나</h2><div class="bars" id="byp"></div></div>
+<div><h2>어디에 썼나</h2><div class="bars" id="byc"></div></div>
 </section>
-<p class="note">두 사람 모두 모든 기록을 보고 고칠 수 있고, 각 기록에는 입력한 사람과 마지막으로 고친 사람이 표시됩니다.</p>
+<p class="note">두 사람 모두 모든 기록을 보고 고칠 수 있어요. 기록마다 쓴 사람과 고친 사람이 남습니다.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -103,25 +113,28 @@ let ym=today().slice(0,7),rows=[],prevRows=[],editing=null,me='',names={},confir
 const ty=()=>document.querySelector('input[name=ty]:checked').value;
 const nm=e=>e===me?'나':(names[e]||(e||'').split('@')[0]||'상대');
 function fillCats(sel){const list=ty()==='in'?IN:OUT;$('cat').innerHTML=list.map(c=>`<option>${c}</option>`).join('');if(sel&&list.includes(sel))$('cat').value=sel}
-function resetForm(){editing=null;confirmDel=false;$('f').reset();$('dt').value=ym===today().slice(0,7)?today():ym+'-01';fillCats();$('fh').textContent='기록하기';$('cancel').hidden=$('del').hidden=true;$('del').textContent='삭제'}
+function resetForm(){editing=null;confirmDel=false;$('f').reset();$('dt').value=ym===today().slice(0,7)?today():ym+'-01';fillCats();$('fh').textContent='오늘의 기록';$('cancel').hidden=$('del').hidden=true;$('del').textContent='삭제'}
 const sum=(rs,t,p)=>rs.filter(r=>r.type===t&&(!p||r.by===p)).reduce((s,r)=>s+r.amount,0);
 function render(){
-$('ml').textContent=ym.replace('-','년 ')+'월';
+$('ml').textContent=Number(ym.slice(5))+'월의 우리';
 const tin=sum(rows,'in'),tout=sum(rows,'out'),b=tin-tout;
-$('tin').textContent=won(tin);$('tout').textContent=won(tout);$('bal').textContent=won(b);$('bal').className='big'+(b<0?' neg':'');
+$('tin').textContent=won(tin);$('tout').textContent=won(tout);$('bal').textContent=won(b);$('bal').className='v'+(b<0?' neg':'');
 $('cnt').textContent=`기록 ${rows.length}건`;
+$('sent').textContent=rows.length?(b>=0?`${ym.slice(0,4)}년 ${Number(ym.slice(5))}월, 우리는 ${won(b)}을 남기고 있어요.`:`${Number(ym.slice(5))}월은 들어온 돈보다 ${won(-b)} 더 썼어요.`):'아직 이 달의 첫 줄이 비어 있어요.';
 const pout=sum(prevRows,'out');
 if(pout){const d=tout-pout;$('diff').textContent=(d>0?'+':'')+won(d);$('diff').className='v'+(d>0?' neg':' pos')}else{$('diff').textContent='–';$('diff').className='v'}
 const people=[...new Set([...Object.keys(names),...rows.map(r=>r.by)])];
 const fw=$('fw').value,fc=$('fc').value;
-$('fw').innerHTML='<option value="">모든 사람</option>'+people.map(p=>`<option value="${esc(p)}">${esc(nm(p))}</option>`).join('');$('fw').value=people.includes(fw)?fw:'';
+$('fw').innerHTML='<option value="">둘 다</option>'+people.map(p=>`<option value="${esc(p)}">${esc(nm(p))}</option>`).join('');$('fw').value=people.includes(fw)?fw:'';
 const cats=[...new Set(rows.map(r=>r.cat))];
 $('fc').innerHTML='<option value="">모든 카테고리</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');$('fc').value=cats.includes(fc)?fc:'';
 const vis=rows.filter(r=>(!$('fw').value||r.by===$('fw').value)&&(!$('fc').value||r.cat===$('fc').value)).sort((a,b)=>b.date.localeCompare(a.date)||b.at.localeCompare(a.at));
-$('list').innerHTML=vis.length?vis.map(r=>`<li class="it" tabindex="0" data-id="${esc(r.id)}"><span class="d">${esc(r.date.slice(5).replace('-','/'))}</span><span><span class="c">${esc(r.cat)}</span><span class="tag">${esc(nm(r.by))}</span><br><span class="m">${esc(r.memo)}</span>${r.editedBy&&r.editedBy!==r.by?`<span class="who"> · ${esc(nm(r.editedBy))} 수정</span>`:''}</span><span class="a ${r.type==='in'?'pos':''}">${r.type==='in'?'+':'−'}${esc(r.amount.toLocaleString('ko-KR'))}</span></li>`).join(''):'<li class="empty">아직 이번 달 기록이 없어요. 왼쪽에서 첫 기록을 남겨보세요.</li>';
+const WD='일월화수목금토';const days=[];vis.forEach(r=>{let g=days[days.length-1];if(!g||g.d!==r.date){g={d:r.date,rs:[]};days.push(g)}g.rs.push(r)});
+const item=r=>`<li class="it" tabindex="0" data-id="${esc(r.id)}"><span class="av${r.by===me?' me':''}" title="${esc(nm(r.by))}">${esc(nm(r.by).slice(0,1))}</span><span><span class="c">${esc(r.cat)}</span>${r.memo?` <span class="m">· ${esc(r.memo)}</span>`:''}${r.editedBy&&r.editedBy!==r.by?`<br><span class="who">${esc(nm(r.editedBy))}이(가) 고침</span>`:''}</span><span class="a ${r.type==='in'?'pos':''}">${r.type==='in'?'+':'−'}${esc(r.amount.toLocaleString('ko-KR'))}</span></li>`;
+$('list').innerHTML=days.length?days.map(g=>{const dt=new Date(g.d+'T00:00');const o=sum(g.rs,'out');return `<li class="day">${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일${o?`<span>${won(o)} 씀</span>`:''}</li>`+g.rs.map(item).join('')}).join(''):'<li class="empty">아직 이 달의 첫 줄이 비어 있어요. 왼쪽에서 첫 기록을 남겨보세요.</li>';
 const per=people.map(p=>({p,i:sum(rows,'in',p),o:sum(rows,'out',p)}));
 const mx=Math.max(1,...per.map(x=>Math.max(x.i,x.o)));
-$('byp').innerHTML=per.length?per.map(x=>`<div class="bar hot"><div class="t"><b>${esc(nm(x.p))}</b><span>지출 ${won(x.o)}</span></div><div class="tr"><i style="width:${x.o/mx*100}%"></i></div></div><div class="bar"><div class="t"><span class="lab">${esc(nm(x.p))} 수입</span><span>${won(x.i)}</span></div><div class="tr"><i style="width:${x.i/mx*100}%"></i></div></div>`).join(''):'<div class="empty">기록이 생기면 사람별 합계가 보여요.</div>';
+$('byp').innerHTML=per.length?per.map(x=>`<div class="bar ${x.p===me?'hot':'p2'}"><div class="t"><b>${esc(nm(x.p))}</b><span>지출 ${won(x.o)}</span></div><div class="tr"><i style="width:${x.o/mx*100}%"></i></div></div><div class="bar"><div class="t"><span class="lab">${esc(nm(x.p))} 수입</span><span>${won(x.i)}</span></div><div class="tr"><i style="width:${x.i/mx*100}%"></i></div></div>`).join(''):'<div class="empty">기록이 생기면 사람별 합계가 보여요.</div>';
 const bc={};rows.filter(r=>r.type==='out').forEach(r=>bc[r.cat]=(bc[r.cat]||0)+r.amount);
 const ce=Object.entries(bc).sort((a,b)=>b[1]-a[1]);const cm=Math.max(1,...ce.map(e=>e[1]));
 $('byc').innerHTML=ce.length?ce.map(([c,v],i)=>`<div class="bar${i===0?' hot':''}"><div class="t"><span>${esc(c)}</span><span>${won(v)} <span class="lab">${Math.round(v/tout*100)}%</span></span></div><div class="tr"><i style="width:${v/cm*100}%"></i></div></div>`).join(''):'<div class="empty">지출이 생기면 카테고리별 합계가 보여요.</div>';
