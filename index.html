@@ -84,7 +84,7 @@ ul{list-style:none;margin:0;padding:0}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
 .legend button{display:flex;align-items:center;gap:8px;background:transparent;padding:4px 6px;min-height:40px;border-radius:12px;font-size:14px;font-weight:400;text-align:start}
 .legend button[aria-pressed=true]{background:var(--soft);font-weight:700}
-.legend i{width:10px;height:10px;border-radius:50%;flex:none}.legend span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend b{font-weight:700}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}.legend span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend b{font-weight:700}.legend span small{display:block;font-size:12px;line-height:1.2;color:var(--mu);font-weight:400}
 .subs{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
 .bar .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
 .bar .tr{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:5px}.bar .tr i{display:block;height:100%;border-radius:4px;background:var(--pri)}
@@ -585,7 +585,7 @@ const bc={};rs.forEach(r=>bc[r.cat]=(bc[r.cat]||0)+r.amount);
 const parts=Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,c:catColor(k)}));
 h+=`<div class="pg"><div class="card"><div class="sh" style="margin:0 0 4px"><h2>${tab==='out'?'우리의 지출':'우리의 수입'}</h2><span class="lab">${mL}</span></div><div class="grow">`;
 if(!total)h+=`<p class="empty" style="box-shadow:none">이 달의 ${tab==='out'?'지출':'수입'} 기록이 없어요.</p>`;
-else h+=donut(parts,total,tab==='out'?'총 지출':'총 수입')+`<div class="legend">${parts.map(p=>`<button type="button" data-cat="${esc(p.k)}"><i style="background:${p.c}"></i><span>${esc(p.k)}</span><b>${Math.round(p.v/total*100)}%</b></button>`).join('')}</div><p class="lab" style="margin:6px 4px 0;text-align:center">카테고리를 누르면 세부항목이 보여요</p>`;
+else h+=donut(parts,total,tab==='out'?'총 지출':'총 수입')+`<div class="legend">${parts.map(p=>`<button type="button" data-cat="${esc(p.k)}"><i style="background:${p.c}"></i><span>${esc(p.k)}<small class="money">${won(p.v)}</small></span><b>${Math.round(p.v/total*100)}%</b></button>`).join('')}</div><p class="lab" style="margin:6px 4px 0;text-align:center">카테고리를 누르면 세부항목이 보여요</p>`;
 h+=`</div></div><div class="more">아래로 넘기면 추이</div></div><div class="pg">`;
 if(tab==='out'){const pout=sum(prevRows,'out');if(pout&&total){const d=Math.round((total-pout)/pout*100);h+=`<div class="tip"><span style="font-size:26px">${d<=0?'🌷':'🍂'}</span><div><b>${d<=0?`지난달보다 ${Math.abs(d)}% 덜 썼어요`:`지난달보다 ${d}% 더 썼어요`}</b><span>지난달 지출 <span class="money">${won(pout)}</span></span></div></div>`}}
 h+=`<div class="card"><div class="sh" style="margin:0"><h2>${tab==='out'?'지출':'수입'} 추이</h2><span class="lab">최근 6개월</span></div><div class="grow">${trend(tab)}</div></div></div>`}
