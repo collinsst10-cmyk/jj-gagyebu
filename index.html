@@ -74,7 +74,8 @@ th{font-weight:500;color:var(--mu);font-size:13px}tr.cur td{font-weight:700}tfoo
 @media(prefers-reduced-motion:no-preference){.it,button{transition:background .15s}}
 </style></head><body>
 <div id="gate" class="pn login" hidden><h1>JJ 가계부</h1><p class="lab">등록된 이메일과 비밀번호로 로그인하세요. 처음이면 비밀번호를 정하고 ‘처음 가입’을 누르세요.</p>
-<form id="lf"><label class="f">이메일<input type="email" id="em" required autocomplete="email"></label><label class="f">비밀번호 (6자 이상)<input type="password" id="pw" required minlength="6" autocomplete="current-password"></label><div class="acts"><button class="pri">로그인</button><button type="button" id="su">처음 가입</button></div><div class="msg" id="lm" role="status"></div></form></div>
+<button type="button" class="pri" id="gg" style="width:100%;margin-top:16px">Google로 로그인</button><p class="lab" style="text-align:center;margin:14px 0 0">또는 이메일로</p>
+<form id="lf"><label class="f">이메일<input type="email" id="em" required autocomplete="email"></label><label class="f">비밀번호 (6자 이상)<input type="password" id="pw" required minlength="6" autocomplete="current-password"></label><div class="acts"><button>로그인</button><button type="button" id="su">처음 가입</button></div><div class="msg" id="lm" role="status"></div></form></div>
 <div class="wrap" id="app" hidden>
 <header><h1>JJ 가계부</h1><div class="mon"><button id="prev" aria-label="이전 달">‹ 지난달</button><button id="next" aria-label="다음 달">다음달 ›</button><button id="out" type="button">로그아웃</button></div></header>
 <section class="hero">
@@ -106,6 +107,11 @@ th{font-weight:500;color:var(--mu);font-size:13px}tr.cur td{font-weight:700}tfoo
 </section>
 <section class="two"><div><h2>월별 정산</h2><div class="scroll"><table id="settle"></table></div><p class="lab">최근 12개월, 고른 달까지</p></div>
 <div><h2>재테크·저축 목표</h2><div id="goals"></div></div></section>
+<section style="margin-top:36px"><details class="cg"><summary><h2 style="margin:0">멤버 관리</h2></summary>
+<p class="lab">여기 등록된 이메일만 가계부에 들어올 수 있어요. 두 사람 모두 추가·이름 변경·삭제를 할 수 있어요.</p>
+<ul id="mem"></ul>
+<form id="mf" class="row" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end"><label class="f">이메일<input type="email" id="me1" required></label><label class="f">이름<input id="mn1" maxlength="20" required></label><button class="pri">추가</button></form>
+<div class="msg" id="mm"></div></details></section>
 <p class="note">두 사람 모두 모든 기록을 보고 고칠 수 있어요. 기록마다 쓴 사람과 고친 사람이 남습니다.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -220,6 +226,14 @@ $('su').onclick=async()=>{if(!$('lf').reportValidity())return;$('lm').textConten
 const{data,error}=await sb.auth.signUp(cred());
 if(error){$('lm').textContent=error.message.includes('registered')?'이미 가입된 이메일이에요. 로그인을 눌러주세요.':'가입하지 못했어요: '+error.message;return}
 if(!data.session)$('lm').textContent='가입 확인 메일이 필요한 설정이에요. 관리자에게 알려주세요.'};
+$('gg').onclick=async()=>{$('lm').textContent='Google로 이동 중…';const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)$('lm').textContent='Google 로그인을 시작하지 못했어요: '+error.message};
+async function loadMembers(){const{data:ms}=await sb.from('members').select('email,name');names={};(ms||[]).forEach(m=>names[m.email]=m.name);
+$('mem').innerHTML=(ms||[]).map(m=>`<li class="it" style="cursor:default;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto"><span>${esc(m.email)}</span><input data-e="${esc(m.email)}" value="${esc(m.name)}" maxlength="20" aria-label="이름"><span>${m.email===me?'<span class="lab">나</span>':`<button type="button" data-del="${esc(m.email)}">삭제</button>`}</span></li>`).join('');render()}
+$('mem').addEventListener('change',async e=>{const em=e.target.dataset?.e;if(!em)return;const n=e.target.value.trim();if(!n)return;const{error}=await sb.from('members').update({name:n}).eq('email',em);$('mm').textContent=error?'이름을 바꾸지 못했어요.':'이름을 바꿨어요.';loadMembers()});
+$('mem').addEventListener('click',async e=>{const em=e.target.dataset?.del;if(!em)return;if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='정말 삭제?';return}
+const{error}=await sb.from('members').delete().eq('email',em);$('mm').textContent=error?'삭제하지 못했어요.':'삭제했어요. 이 이메일은 더 이상 들어올 수 없어요.';loadMembers()});
+$('mf').addEventListener('submit',async e=>{e.preventDefault();const email=$('me1').value.trim().toLowerCase(),name=$('mn1').value.trim();
+const{error}=await sb.from('members').insert({email,name});$('mm').textContent=error?(error.code==='23505'?'이미 등록된 이메일이에요.':'추가하지 못했어요.'):`${name}님을 추가했어요. 이제 이 이메일로 로그인할 수 있어요.`;if(!error){$('mf').reset();loadMembers()}});
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function start(session){
 if(!session){$('gate').hidden=false;$('app').hidden=true;return}
@@ -228,7 +242,7 @@ const{data:ok}=await sb.rpc('is_member');
 if(!ok){$('gate').hidden=false;$('app').hidden=true;$('lm').textContent='이 이메일('+me+')은 가계부 멤버로 등록되지 않았어요.';await sb.auth.signOut();return}
 if(started)return;started=true;
 $('gate').hidden=true;$('app').hidden=false;
-const{data:ms}=await sb.from('members').select('email,name');(ms||[]).forEach(m=>names[m.email]=m.name);
+await loadMembers();
 resetForm();render();$('status').textContent='불러오는 중…';load();
 chan=sb.channel('entries').on('postgres_changes',{event:'*',schema:'public',table:'entries'},reload).on('postgres_changes',{event:'*',schema:'public',table:'goals'},reload).subscribe();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
