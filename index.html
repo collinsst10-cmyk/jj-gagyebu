@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JJ 가계부</title>
-<meta name="theme-color" content="#f7f4f8">
+<meta name="theme-color" content="#f7f4f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17151f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JJ 가계부"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -402,11 +405,12 @@ if(!ok){$('gate').hidden=false;$('app').hidden=true;$('lm').textContent='이 이
 if(started)return;started=true;
 $('gate').hidden=true;$('app').hidden=false;
 await loadMembers();resetForm();
-const h=location.hash.slice(1);setView(['home','stats','goals','us'].includes(h)?h:'home');
+const h=location.hash.slice(1);setView(['home','stats','goals','us'].includes(h)?h:'home');if(h==='add')newEntry('out');
 $('status').textContent='불러오는 중…';load();
 sb.channel('jj').on('postgres_changes',{event:'*',schema:'public',table:'entries'},reload).on('postgres_changes',{event:'*',schema:'public',table:'goals'},reload).subscribe();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN')setTimeout(()=>start(session),0);if(ev==='SIGNED_OUT')started=false});
 }
 </script></body></html>
