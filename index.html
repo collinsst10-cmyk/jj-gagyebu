@@ -229,17 +229,53 @@ section{margin-top:0}
 .g-msg{margin-top:10px;color:light-dark(#5b5080,#e7e0fb)}
 .g-foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;margin:0;font:400 15px "Gowun Batang",serif;color:light-dark(#8a7fae,#bfb4de);letter-spacing:.08em}
 .g-foot span{color:light-dark(#e58aa6,#f2a9c0)}
+/* 로그인 다듬기: 반짝이, 제목 그라데이션, 이메일 유리 카드, 등장 효과 */
+.gate h1,.splash h1{background:linear-gradient(100deg,light-dark(#6a58b8,#cdc2ff),light-dark(#c2689a,#f4b3c8));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
+.twk{position:absolute;inset:0;pointer-events:none}
+.twk i{position:absolute;font-style:normal;color:#fff;text-shadow:0 0 8px rgba(190,160,255,.95),0 0 2px rgba(255,255,255,1);opacity:.7}
+.gate form{background:light-dark(rgba(255,255,255,.5),rgba(30,24,48,.5));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.1));border-radius:24px;padding:14px;box-shadow:0 14px 36px rgba(110,80,180,.12)}
+.gate form .pri{background:linear-gradient(100deg,#8b78d6,#e58aa6);color:#fff;box-shadow:0 8px 20px rgba(200,110,160,.3)}
+.gate #su{background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1))}
+.gate:has(#lf:not([hidden])) .g-art{width:min(150px,40vw,19dvh)}
+.gate:has(#lf:not([hidden])) h1{margin-top:12px}.gate:has(#lf:not([hidden])) .g-tag{margin-bottom:16px}
+@media(max-height:740px){.gate:has(#lf:not([hidden])) .g-foot{display:none}}
+:root[data-theme=dark] .gpaint{opacity:.07}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gpaint{opacity:.07}}
+/* 로딩 화면 */
+.splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;background:linear-gradient(165deg,light-dark(#e9e1fb,#2a2346) 0%,light-dark(#f6e6f4,#3a2747) 55%,light-dark(#fde3ea,#45283d) 100%);transition:opacity .6s ease,visibility .6s}
+.splash.bye{opacity:0;visibility:hidden;pointer-events:none}
+.splash .orb{position:relative;width:min(190px,48vw);aspect-ratio:1}
+.splash .orb img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:50%;object-fit:cover;box-shadow:0 18px 44px rgba(120,90,190,.3),0 0 0 6px rgba(255,255,255,.7)}
+.splash .ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed light-dark(rgba(122,104,196,.35),rgba(220,210,255,.35))}
+.splash .ring i{position:absolute;top:-11px;left:50%;margin-left:-10px;font-style:normal;font-size:20px;line-height:1;color:#e58aa6;text-shadow:0 2px 8px rgba(229,138,166,.6)}
+.splash h1{font:700 34px/1.15 "Gowun Batang",serif;margin:26px 0 6px}
+.splash p{margin:0;font:400 16px "Gowun Batang",serif;color:light-dark(#6e6290,#cfc5ea)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots b{width:9px;height:9px;border-radius:50%;background:#a796e6}.dots b:nth-child(2){background:#e58aa6}
+@media(prefers-reduced-motion:no-preference){
+.twk i{animation:twk 3.6s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.15)}}
+.g-in>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.g-in>:nth-child(2){animation-delay:.08s}.g-in>:nth-child(3){animation-delay:.16s}.g-in>:nth-child(n+4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.splash .ring{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.splash .orb img{animation:breathe 2.6s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.035)}}
+.dots b{animation:hop 1.2s ease-in-out infinite}.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-8px);opacity:1}}}
 </style></head><body>
+<div id="splash" class="splash" role="status" aria-label="불러오는 중"><div class="twk" aria-hidden="true"><i style="left:8%;top:9%;font-size:11px;animation-delay:0s">✦</i><i style="left:86%;top:7%;font-size:14px;animation-delay:1.2s">✦</i><i style="left:92%;top:28%;font-size:9px;animation-delay:0.6s">✦</i><i style="left:5%;top:40%;font-size:13px;animation-delay:2s">✦</i><i style="left:80%;top:47%;font-size:10px;animation-delay:1.6s">✦</i><i style="left:14%;top:66%;font-size:9px;animation-delay:0.9s">✦</i><i style="left:90%;top:70%;font-size:12px;animation-delay:2.6s">✦</i><i style="left:52%;top:4%;font-size:8px;animation-delay:1.9s">✦</i><i style="left:30%;top:22%;font-size:7px;animation-delay:2.9s">✦</i><i style="left:70%;top:18%;font-size:8px;animation-delay:0.3s">✦</i></div>
+<div class="orb"><div class="ring"><i>♥</i></div><img src="icons/hero.png" alt="" width="640" height="640"></div>
+<h1>JJ 가계부</h1><p id="splashMsg">우리 지갑을 여는 중이에요</p><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div></div>
+<script>setTimeout(()=>{const e=document.getElementById('splash');if(e)e.remove()},12000)</script>
 <div id="gate" class="gate" hidden>
 <svg id="gpaint" class="gpaint" aria-hidden="true"></svg>
-<div class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
+<div class="twk" aria-hidden="true"><i style="left:8%;top:9%;font-size:11px;animation-delay:0s">✦</i><i style="left:86%;top:7%;font-size:14px;animation-delay:1.2s">✦</i><i style="left:92%;top:28%;font-size:9px;animation-delay:0.6s">✦</i><i style="left:5%;top:40%;font-size:13px;animation-delay:2s">✦</i><i style="left:80%;top:47%;font-size:10px;animation-delay:1.6s">✦</i><i style="left:14%;top:66%;font-size:9px;animation-delay:0.9s">✦</i><i style="left:90%;top:70%;font-size:12px;animation-delay:2.6s">✦</i><i style="left:52%;top:4%;font-size:8px;animation-delay:1.9s">✦</i><i style="left:30%;top:22%;font-size:7px;animation-delay:2.9s">✦</i><i style="left:70%;top:18%;font-size:8px;animation-delay:0.3s">✦</i></div><div class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
 <div class="g-in">
 <div class="g-art"><img src="icons/hero.png" alt="지갑을 함께 든 두 사람 그림" width="640" height="640"></div>
 <h1>JJ 가계부</h1>
 <p class="g-tag">우리 둘이 함께 채워가는 지갑</p>
 <button type="button" class="g-google" id="gg"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google로 시작하기</button>
 <button type="button" class="g-mail" id="emt" aria-expanded="false">이메일로 로그인</button>
-<form id="lf" hidden><input type="email" id="em" required autocomplete="email" placeholder="이메일" aria-label="이메일"><input type="password" id="pw" required minlength="6" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호"><div class="acts"><button class="pri">로그인</button><button type="button" id="su">처음 가입</button></div></form>
+<form id="lf" hidden><input type="email" id="em" required autocomplete="email" placeholder="이메일" aria-label="이메일"><input type="password" id="pw" required minlength="6" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호"><div class="acts"><button class="pri">로그인</button><button type="button" id="su">처음 가입하기</button></div></form>
 <div class="msg g-msg" id="lm" role="status"></div>
 </div>
 <p class="g-foot">준호 <span>♥</span> 조안</p>
@@ -504,7 +540,7 @@ const toRow=v=>({id:v.id,type:v.type,amount:Number(v.amount)||0,date:v.date,cat:
 async function q(p){const{data,error}=await p;if(error)throw error;return data}
 async function fetchMonth(m){return (await q(sb.from('entries').select('*').gte('date',m+'-01').lt('date',mEnd(m)))).map(toRow)}
 async function load(){const seq=++loadSeq;try{const[a,b,c,d,g]=await Promise.all([fetchMonth(ym),fetchMonth(shift(ym,-1)),q(sb.from('entries').select('date,type,amount').gte('date',shift(ym,-11)+'-01').lt('date',mEnd(ym))),q(sb.from('entries').select('date,amount,sub').eq('cat','재테크&저축')),q(sb.from('goals').select('*'))]);
-if(seq!==loadSeq)return;rows=a;prevRows=b;settleRows=c;saveRows=d;goals=g;$('status').textContent=SUBTXT;render()}catch(e){if(seq===loadSeq)$('status').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.'}}
+if(seq!==loadSeq)return;rows=a;prevRows=b;settleRows=c;saveRows=d;goals=g;$('status').textContent=SUBTXT;render()}catch(e){if(seq===loadSeq)$('status').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.'}bye()}
 let rt=null;const reload=()=>{clearTimeout(rt);rt=setTimeout(load,300)};
 const go=k=>{ym=shift(ym,k);showAll=false;selCat='';rows=[];prevRows=[];render();$('status').textContent='불러오는 중…';load()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
@@ -513,18 +549,20 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 const cred=()=>({email:$('em').value.trim().toLowerCase(),password:$('pw').value});
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('lm').textContent='확인 중…';
 const{error}=await sb.auth.signInWithPassword(cred());
-if(error)$('lm').textContent=error.message.includes('Invalid')?'이메일 또는 비밀번호가 맞지 않아요. 처음이면 ‘처음 가입’을 눌러주세요.':'로그인하지 못했어요: '+error.message});
+if(error)$('lm').textContent=error.message.includes('Invalid')?'이메일 또는 비밀번호가 맞지 않아요. 처음이면 ‘처음 가입하기’를 눌러주세요.':'로그인하지 못했어요: '+error.message});
 $('su').onclick=async()=>{if(!$('lf').reportValidity())return;$('lm').textContent='가입 중…';
 const{data,error}=await sb.auth.signUp(cred());
 if(error){$('lm').textContent=error.message.includes('registered')?'이미 가입된 이메일이에요. 로그인을 눌러주세요.':'가입하지 못했어요: '+error.message;return}
 if(!data.session)$('lm').textContent='가입 확인 메일이 필요한 설정이에요. 관리자에게 알려주세요.'};
 $('gg').onclick=async()=>{$('lm').textContent='Google로 이동 중…';const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)$('lm').textContent='Google 로그인을 시작하지 못했어요: '+error.message};
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+function bye(){const el=$('splash');if(el&&!el.classList.contains('bye')){el.classList.add('bye');setTimeout(()=>el.remove(),700)}}
+setTimeout(bye,10000);
 async function start(session){
-if(!session){$('gate').hidden=false;$('app').hidden=true;return}
+if(!session){$('gate').hidden=false;$('app').hidden=true;bye();return}
 me=(session.user.email||'').toLowerCase();
 const{data:ok}=await sb.rpc('is_member');
-if(!ok){$('gate').hidden=false;$('app').hidden=true;$('lm').textContent='이 이메일('+me+')은 가계부 멤버로 등록되지 않았어요.';await sb.auth.signOut();return}
+if(!ok){$('gate').hidden=false;$('app').hidden=true;bye();$('lm').textContent='이 이메일('+me+')은 가계부 멤버로 등록되지 않았어요.';await sb.auth.signOut();return}
 if(started)return;started=true;
 $('gate').hidden=true;$('app').hidden=false;
 await loadMembers();resetForm();

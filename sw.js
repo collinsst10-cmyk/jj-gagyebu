@@ -1,5 +1,5 @@
 // JJ 가계부 서비스 워커: 앱 화면을 저장해 빠르게 열고, 데이터(Supabase)는 항상 서버에서 받아요.
-const V = 'jj-v5';
+const V = 'jj-v6';
 const SHELL = ['./', './index.html', './icons/hero.png', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 const STATIC_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
